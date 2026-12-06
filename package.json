@@ -12,7 +12,7 @@
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio",
     "db:seed": "tsx prisma/seed.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "if [ -f prisma/schema.prisma ]; then prisma generate; else echo \"No prisma/schema.prisma found, skipping prisma generate\"; fi"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
@@ -22,7 +22,7 @@
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
-    "@types/react-dom": "^18.3.0",
+    "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.7.1",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
